@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compare PUBG (PC) | PlayProfile</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    .results {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      background: #1d1d1d;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    .box h3 {
+      color: #00e6e6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Compare PUBG (PC) Profiles</h1>
+  <p>Enter 2 usernames (demo version)</p>
+  <input type="text" id="p1" placeholder="Player 1" />
+  <input type="text" id="p2" placeholder="Player 2" />
+  <button onclick="compare()">Compare</button>
+
+  <div class="results" id="results"></div>
+
+  <script>
+    function getStats(name) {
+      return `
+        <div class="box">
+          <h3>${name}</h3>
+          <div>Kills: ${Math.floor(Math.random()*3000)}</div>
+          <div>Wins: ${Math.floor(Math.random()*500)}</div>
+          <div>Matches: ${Math.floor(Math.random()*2000)}</div>
+          <div>K/D Ratio: ${(Math.random()*6).toFixed(2)}</div>
+        </div>`;
+    }
+
+    function compare() {
+      const p1 = document.getElementById('p1').value;
+      const p2 = document.getElementById('p2').value;
+      if (!p1 || !p2) return alert("Enter both names");
+      document.getElementById('results').innerHTML = getStats(p1) + getStats(p2);
+    }
+  </script>
+</body>
+</html>

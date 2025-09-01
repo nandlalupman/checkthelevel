@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compare Apex Legends | PlayProfile</title>
+  <style>
+    body {
+      background: #121b22;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      background: #e25822;
+      color: white;
+      cursor: pointer;
+    }
+
+    .results {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      background: #1f2c34;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    .box h3 {
+      color: #ff9800;
+    }
+  </style>
+</head>
+<body>
+  <h1>Compare Apex Legends Profiles</h1>
+  <p>Enter 2 usernames (demo version)</p>
+  <input type="text" id="p1" placeholder="Player 1" />
+  <input type="text" id="p2" placeholder="Player 2" />
+  <button onclick="compare()">Compare</button>
+
+  <div class="results" id="results"></div>
+
+  <script>
+    function getStats(name) {
+      return `
+        <div class="box">
+          <h3>${name}</h3>
+          <div>Level: ${50 + Math.floor(Math.random()*300)}</div>
+          <div>Kills: ${Math.floor(Math.random()*2000)}</div>
+          <div>Wins: ${Math.floor(Math.random()*400)}</div>
+          <div>Legend: ${["Wraith", "Bloodhound", "Pathfinder", "Octane"][Math.floor(Math.random()*4)]}</div>
+        </div>`;
+    }
+
+    function compare() {
+      const p1 = document.getElementById('p1').value;
+      const p2 = document.getElementById('p2').value;
+      if (!p1 || !p2) return alert("Enter both names");
+      document.getElementById('results').innerHTML = getStats(p1) + getStats(p2);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PlayProfile.com</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(120deg, #0f0f0f, #1a1a1a);
+      color: #f2f2f2;
+      text-align: center;
+      min-height: 100vh;
+      padding: 56px 27px;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      color: #a600ff;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin-bottom: 40px;
+      color: #ccc;
+    }
+
+    .game-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .game-buttons a {
+      background: #272727;
+      padding: 25px 15px;
+      border-radius: 15px;
+      color: red;
+      text-decoration: none;
+      font-size: 1.1em;
+      box-shadow: 0 0 12px rgba(0, 255, 195, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .game-buttons a:hover {
+      background: #00ffc3;
+      color: #0a0a0a;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>PlayProfile.com</h1>
+  <p>Compare your game profiles instantly using live stats</p>
+
+  <div class="game-buttons">
+    <a href="fortnite.html">Fortnite</a>
+    <a href="lol.html">League of Legends</a>
+    <a href="clashroyale.html">Clash Royale</a>
+    <a href="pubg.html">PUBG (PC)</a>
+    <a href="apex.html">Apex Legends</a>
+  </div>
+
+  <footer>© 2025 PlayProfile.com | Built for Gamers</footer>
+</body>
+</html>

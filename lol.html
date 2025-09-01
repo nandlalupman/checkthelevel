@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compare League of Legends | PlayProfile</title>
+  <style>
+    body {
+      background: #121212; color: white; text-align: center;
+      font-family: Arial, sans-serif; padding: 40px;
+    }
+    input, button {
+      margin: 10px; padding: 10px; font-size: 1em;
+      border-radius: 6px; border: none;
+    }
+    button { background: #5865f2; color: white; cursor: pointer; }
+    .results { margin-top: 40px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+    .box {
+      background: #2b2b2b; padding: 20px; border-radius: 10px;
+      width: 300px;
+    }
+    .box h3 { color: #ffd700; }
+  </style>
+</head>
+<body>
+  <h1>Compare League of Legends Profiles</h1>
+  <p>Enter 2 Summoner Names (demo version)</p>
+  <input type="text" id="p1" placeholder="Summoner 1" />
+  <input type="text" id="p2" placeholder="Summoner 2" />
+  <button onclick="compare()">Compare</button>
+
+  <div class="results" id="results"></div>
+
+  <script>
+    function getDemoStats(name) {
+      return `
+        <div class="box">
+          <h3>${name}</h3>
+          <div>Rank: Gold ${Math.ceil(Math.random()*4)}</div>
+          <div>LP: ${Math.floor(Math.random()*100)} LP</div>
+          <div>Win Rate: ${Math.floor(Math.random()*100)}%</div>
+          <div>Games: ${Math.floor(Math.random()*500)}</div>
+        </div>`;
+    }
+
+    function compare() {
+      const name1 = document.getElementById('p1').value;
+      const name2 = document.getElementById('p2').value;
+      if (!name1 || !name2) return alert('Enter both names');
+      document.getElementById('results').innerHTML = getDemoStats(name1) + getDemoStats(name2);
+    }
+  </script>
+</body>
+</html>

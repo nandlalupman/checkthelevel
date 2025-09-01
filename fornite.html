@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compare Fortnite Profiles | PlayProfile.com</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2em;
+    }
+
+    .form-section {
+      margin: 30px 0;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1em;
+      width: 200px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #28a745;
+      border: none;
+      color: white;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .results {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .profile-box {
+      background: #2c2c2c;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      margin: 10px;
+    }
+
+    .profile-box h3 {
+      margin-bottom: 10px;
+      color: #ffa500;
+    }
+
+    .stat {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Compare Fortnite Profiles</h1>
+  <p>Enter two usernames to compare stats side-by-side</p>
+
+  <div class="form-section">
+    <input type="text" id="player1" placeholder="Player 1 Username" />
+    <input type="text" id="player2" placeholder="Player 2 Username" />
+    <button onclick="compareFortnite()">Compare</button>
+  </div>
+
+  <div class="results" id="results">
+    <!-- Player stats will go here -->
+  </div>
+
+  <script>
+    function compareFortnite() {
+      const p1 = document.getElementById('player1').value.trim();
+      const p2 = document.getElementById('player2').value.trim();
+
+      if (!p1 || !p2) {
+        alert('Please enter both usernames.');
+        return;
+      }
+
+      // Demo data – replace this with real API fetch later
+      const demoStats = (name) => `
+        <div class="profile-box">
+          <h3>${name}</h3>
+          <div class="stat">Matches Played: ${Math.floor(Math.random() * 1000)}</div>
+          <div class="stat">Wins: ${Math.floor(Math.random() * 200)}</div>
+          <div class="stat">Win %: ${Math.floor(Math.random() * 100)}%</div>
+          <div class="stat">Kills: ${Math.floor(Math.random() * 3000)}</div>
+          <div class="stat">KD Ratio: ${(Math.random() * 5).toFixed(2)}</div>
+        </div>
+      `;
+
+      document.getElementById('results').innerHTML = demoStats(p1) + demoStats(p2);
+    }
+  </script>
+</body>
+</html>
